@@ -1,0 +1,14 @@
+// week15-1.cpp 1502. Can Make Arithmetic Progression From Sequence
+class Solution {
+public:
+    bool canMakeArithmeticProgression(vector<int>& arr) {
+        sort(arr.begin(),arr.end()); //小到大排好
+        int d=arr[1]-arr[0];//標準的距離
+        int N=arr.size();//陣列大小
+        for (int i=0;i<N-1;i++){
+            int now = arr[i+1]-arr[i];// 現在的距離
+            if(now != d) return false;//距離不同,失敗
+        }
+        return true;// 最後比完,就成功
+    }
+};
